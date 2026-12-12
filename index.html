@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agenda de Campaña Electoral · Equipo y Validación</title>
+  <title>Agenda de Campaña Electoral · Control Total</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <style>
     :root {
@@ -22,6 +22,8 @@
       --warn-soft: #fffbeb;
       --ok: #10b981;
       --ok-soft: #ecfdf5;
+      --wa: #16a34a;
+      --wa-soft: #dcfce7;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.1);
       --radius: 14px;
@@ -45,6 +47,8 @@
       --warn-soft: rgba(245, 158, 11, 0.16);
       --ok: #34d399;
       --ok-soft: rgba(16, 185, 129, 0.16);
+      --wa: #4ade80;
+      --wa-soft: rgba(34, 197, 94, 0.16);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
@@ -85,11 +89,7 @@
       gap: 16px;
     }
 
-    .auth-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .auth-head { display: flex; align-items: center; gap: 12px; }
 
     .brand-icon {
       width: 42px;
@@ -131,23 +131,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .demo-box {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.82rem;
-    }
-
-    .demo-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
     .error-banner {
       background: var(--danger-soft);
       color: var(--danger);
@@ -162,7 +145,7 @@
 
     /* App Shell */
     .app-shell {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 18px;
       display: none;
@@ -208,22 +191,20 @@
       color: var(--primary);
     }
 
-    .role-pill.validador {
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
+    .role-pill.validador { background: var(--ok-soft); color: var(--ok); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
+      text-decoration: none;
       transition: all 0.15s ease;
     }
 
@@ -231,12 +212,14 @@
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
     .btn-ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+    .btn-wa { background: var(--wa-soft); border-color: transparent; color: var(--wa); }
+    .btn-warn { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
     .btn-danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .btn-sm { padding: 6px 10px; font-size: 0.79rem; }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       padding: 0;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -249,7 +232,7 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -257,15 +240,15 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 13px 15px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
-    .stat-value { font-size: 1.5rem; font-weight: 700; }
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-size: 1.35rem; font-weight: 700; }
 
     .progress-track {
       height: 6px;
@@ -285,7 +268,7 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-columns: 250px minmax(0, 1fr);
       gap: 16px;
       align-items: start;
     }
@@ -326,19 +309,18 @@
       border-radius: var(--radius-sm);
       border: none;
       background: transparent;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       text-align: left;
     }
 
     .nav-item:hover { background: var(--surface-alt); }
     .nav-item.active { background: var(--primary-soft); color: var(--primary); }
-
     .nav-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .nav-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .count-pill {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -354,7 +336,6 @@
     }
 
     .cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-
     .main-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
     .quick-add-card {
@@ -368,14 +349,14 @@
       gap: 10px;
     }
 
-    .quick-add-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .quick-add-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .input {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      font-size: 0.9rem;
+      padding: 8px 11px;
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -384,8 +365,21 @@
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
-    .quick-title { flex: 1 1 220px; }
-    .quick-location { flex: 1 1 160px; }
+    .quick-title { flex: 2 1 220px; }
+    .quick-med { flex: 1 1 150px; }
+    .quick-sm { flex: 0 1 130px; }
+
+    .conflict-banner {
+      background: var(--warn-soft);
+      color: var(--warn);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .conflict-banner.show { display: block; }
 
     .toolbar {
       background: var(--surface);
@@ -400,7 +394,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .search-wrap { position: relative; flex: 1 1 200px; max-width: 320px; }
+    .search-wrap { position: relative; flex: 1 1 200px; max-width: 300px; }
     .search-wrap svg {
       position: absolute;
       left: 10px;
@@ -419,7 +413,7 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px 15px;
+      padding: 14px 16px;
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: flex-start;
@@ -430,7 +424,7 @@
     .task-card.prio-alta { border-left-color: var(--danger); }
     .task-card.prio-media { border-left-color: var(--warn); }
     .task-card.prio-baja { border-left-color: var(--ok); }
-    .task-card.done { opacity: 0.78; }
+    .task-card.done { opacity: 0.82; }
 
     .check-btn {
       width: 22px;
@@ -447,10 +441,27 @@
 
     .check-btn.checked { background: var(--ok); border-color: var(--ok); }
 
-    .task-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-    .task-title { font-size: 0.96rem; font-weight: 600; word-break: break-word; }
+    .task-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+    .task-header-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+    .task-title { font-size: 0.98rem; font-weight: 700; word-break: break-word; }
     .task-card.done .task-title { text-decoration: line-through; color: var(--text-muted); }
     .task-notes { font-size: 0.83rem; color: var(--text-muted); word-break: break-word; }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.warning { background: var(--warn-soft); color: var(--warn); }
+    .timer-pill.expired { background: var(--danger-soft); color: var(--danger); }
 
     .validation-box {
       font-size: 0.8rem;
@@ -474,7 +485,10 @@
       background: var(--surface-alt);
       border: 1px solid var(--border);
       color: var(--text-muted);
+      text-decoration: none;
     }
+
+    a.badge:hover { border-color: var(--primary); color: var(--primary); }
 
     .badge-alta { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
     .badge-media { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
@@ -482,7 +496,14 @@
     .badge-overdue { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
     .badge-today { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
 
-    .task-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
 
     .calendar-card {
       background: var(--surface);
@@ -549,7 +570,7 @@
 
     .modal {
       width: 100%;
-      max-width: 500px;
+      max-width: 560px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -558,7 +579,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
 
@@ -600,19 +621,31 @@
 
     .toast.show { display: flex; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .workspace { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .form-grid { grid-template-columns: 1fr; }
       .cal-day { min-height: 56px; padding: 4px; }
+      .task-card { flex-direction: column; }
+      .task-actions { width: 100%; justify-content: flex-start; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .sidebar, .quick-add-card, .toolbar, .topbar-actions, .task-actions, .check-btn, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      .workspace { grid-template-columns: 1fr !important; }
+      .app-shell { padding: 0; max-width: 100%; }
+      .task-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
     }
   </style>
 </head>
 <body>
-  <!-- PANTALLA DE INICIO DE SESIÓN -->
   <section class="auth-wrap" id="authScreen">
     <div class="auth-card">
       <div class="auth-head">
@@ -627,7 +660,7 @@
         </div>
         <div>
           <h1>Agenda de Campaña</h1>
-          <p>Acceso de equipo · Administrador y Validadores</p>
+          <p>Control de reuniones, tiempos, asistencia y presupuesto</p>
         </div>
       </div>
 
@@ -655,19 +688,9 @@
           <button class="btn btn-primary" id="authSubmitBtn" type="submit">Entrar a la agenda</button>
         </div>
       </form>
-
-      <div class="demo-box" id="demoBox">
-        <strong>Vista previa (Modo Demo):</strong>
-        <span>Aún no has pegado tus claves de Supabase en el archivo. Puedes probar ambos roles aquí mismo:</span>
-        <div class="demo-actions">
-          <button type="button" class="btn btn-sm btn-primary" id="demoAdminBtn">Probar Administrador</button>
-          <button type="button" class="btn btn-sm btn-ok" id="demoValidatorBtn">Probar Validador</button>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- APLICACIÓN PRINCIPAL -->
   <div class="app-shell" id="appShell">
     <header class="topbar">
       <div class="brand">
@@ -688,9 +711,10 @@
 
       <div class="topbar-actions">
         <span class="role-pill" id="roleBadge">Rol: Administrador</span>
-        <button class="btn btn-sm" id="refreshBtn" type="button" title="Recargar datos">Actualizar</button>
+        <button class="btn btn-sm" id="refreshBtn" type="button">Actualizar</button>
         <button class="btn btn-sm" id="teamBtn" type="button" style="display: none;">Equipo y Roles</button>
-        <button class="btn btn-sm" id="exportBtn" type="button">Exportar JSON</button>
+        <button class="btn btn-sm" id="excelBtn" type="button" title="Descargar agenda en Excel (.csv)">Excel</button>
+        <button class="btn btn-sm" id="pdfBtn" type="button" title="Imprimir o guardar como PDF">PDF</button>
         <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -710,8 +734,12 @@
         <span class="stat-value" id="statToday">0</span>
       </div>
       <div class="stat-card">
-        <span class="stat-label">Prioridad alta</span>
-        <span class="stat-value" id="statHigh">0</span>
+        <span class="stat-label">Asistencia acumulada</span>
+        <span class="stat-value" id="statAttendees">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Presupuesto total</span>
+        <span class="stat-value" id="statBudget">$ 0</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">Validadas</span>
@@ -738,24 +766,38 @@
       </aside>
 
       <main class="main-panel">
-        <!-- Solo visible para Administrador -->
         <form class="quick-add-card" id="quickAddForm" style="display: none;">
           <div class="quick-add-row">
-            <input class="input quick-title" id="quickTitle" type="text" placeholder="Nueva reunión, recorrido o compromiso..." required maxlength="140" />
-            <input class="input quick-location" id="quickLocation" type="text" placeholder="Lugar o zona" maxlength="80" />
-            <input class="input" id="quickDate" type="date" aria-label="Fecha" />
-            <input class="input" id="quickTime" type="time" aria-label="Hora" />
+            <input class="input quick-title" id="quickTitle" type="text" placeholder="Reunión, recorrido o evento..." required maxlength="140" />
+            <input class="input quick-med" id="quickLocation" type="text" placeholder="Lugar o barrio" maxlength="80" />
+            <input class="input quick-med" id="quickMapUrl" type="text" placeholder="Ubicación exacta o enlace Maps" maxlength="300" />
           </div>
           <div class="quick-add-row">
+            <input class="input" id="quickDate" type="date" aria-label="Fecha" />
+            <input class="input" id="quickTime" type="time" aria-label="Hora inicio" />
+            <select class="input" id="quickDuration" aria-label="Duración de la reunión">
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60" selected>1 hora (60 min)</option>
+              <option value="90">1 h 30 min</option>
+              <option value="120">2 horas</option>
+              <option value="180">3 horas</option>
+            </select>
             <select class="input" id="quickPriority" aria-label="Prioridad">
               <option value="alta">Prioridad: Alta</option>
               <option value="media" selected>Prioridad: Media</option>
               <option value="baja">Prioridad: Baja</option>
             </select>
             <select class="input" id="quickCategory" aria-label="Categoría"></select>
-            <input class="input quick-location" id="quickResponsible" type="text" placeholder="Responsable o asistentes" maxlength="80" />
+          </div>
+          <div class="quick-add-row">
+            <input class="input quick-med" id="quickResponsible" type="text" placeholder="Responsable" maxlength="80" />
+            <input class="input quick-med" id="quickContact" type="text" placeholder="Contacto / Teléfono" maxlength="80" />
+            <input class="input quick-sm" id="quickAttendees" type="number" min="0" placeholder="Asist. esp." aria-label="Asistentes esperados" />
+            <input class="input quick-sm" id="quickBudget" type="number" min="0" step="1000" placeholder="Presupuesto $" aria-label="Presupuesto" />
             <button class="btn btn-primary" type="submit" style="margin-left: auto;">+ Agendar</button>
           </div>
+          <div class="conflict-banner" id="quickConflictBanner"></div>
         </form>
 
         <div class="toolbar">
@@ -764,7 +806,7 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input class="input search-input" id="searchInput" type="search" placeholder="Buscar reunión, lugar, responsable..." />
+            <input class="input search-input" id="searchInput" type="search" placeholder="Buscar reunión, lugar, contacto..." />
           </div>
 
           <div class="filter-group">
@@ -814,16 +856,44 @@
           <input class="input" id="editDate" type="date" />
         </div>
         <div class="field">
-          <label for="editTime">Hora</label>
+          <label for="editTime">Hora inicio</label>
           <input class="input" id="editTime" type="time" />
         </div>
         <div class="field">
-          <label for="editLocation">Lugar / Zona</label>
+          <label for="editDuration">Duración máxima</label>
+          <select class="input" id="editDuration">
+            <option value="15">15 minutos</option>
+            <option value="30">30 minutos</option>
+            <option value="45">45 minutos</option>
+            <option value="60">1 hora (60 min)</option>
+            <option value="90">1 hora 30 min</option>
+            <option value="120">2 horas</option>
+            <option value="180">3 horas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="editBudget">Presupuesto ($)</label>
+          <input class="input" id="editBudget" type="number" min="0" step="1000" />
+        </div>
+        <div class="field">
+          <label for="editLocation">Lugar / Barrio</label>
           <input class="input" id="editLocation" type="text" maxlength="80" />
         </div>
         <div class="field">
-          <label for="editResponsible">Responsable / Asistentes</label>
+          <label for="editMapUrl">Ubicación exacta o enlace Google Maps</label>
+          <input class="input" id="editMapUrl" type="text" maxlength="300" />
+        </div>
+        <div class="field">
+          <label for="editResponsible">Responsable</label>
           <input class="input" id="editResponsible" type="text" maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="editContact">Contacto / Teléfono</label>
+          <input class="input" id="editContact" type="text" maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="editExpectedAttendees">Asistentes esperados</label>
+          <input class="input" id="editExpectedAttendees" type="number" min="0" />
         </div>
         <div class="field">
           <label for="editPriority">Prioridad</label>
@@ -833,7 +903,7 @@
             <option value="baja">Baja</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field full">
           <label for="editCategory">Categoría</label>
           <select class="input" id="editCategory"></select>
         </div>
@@ -853,7 +923,7 @@
   <div class="modal-backdrop" id="validateModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="validateModalTitle">
       <div class="modal-header">
-        <h2 id="validateModalTitle">Validar reunión / actividad</h2>
+        <h2 id="validateModalTitle">Validar reunión y asistencia</h2>
         <button class="icon-btn" id="closeValidateModalBtn" type="button" aria-label="Cerrar">✕</button>
       </div>
       <form id="validateForm" class="form-grid">
@@ -862,16 +932,20 @@
           <label>Actividad</label>
           <div id="valEventTitle" style="font-weight: 600;"></div>
         </div>
-        <div class="field full">
-          <label for="valStatus">Estado de validación</label>
+        <div class="field">
+          <label for="valStatus">Estado</label>
           <select class="input" id="valStatus">
             <option value="true">Validada / Realizada</option>
             <option value="false">Pendiente por validar</option>
           </select>
         </div>
+        <div class="field">
+          <label for="valAttendees">Asistentes reales</label>
+          <input class="input" id="valAttendees" type="number" min="0" placeholder="0" />
+        </div>
         <div class="field full">
-          <label for="valNote">Observación o acuerdo de validación</label>
-          <textarea class="input" id="valNote" rows="3" placeholder="Ej. Reunión realizada con 25 asistentes, acta firmada..."></textarea>
+          <label for="valNote">Observación o acuerdos</label>
+          <textarea class="input" id="valNote" rows="3" placeholder="Ej. Reunión cumplida en el tiempo establecido, compromisos..."></textarea>
         </div>
         <div class="modal-footer full">
           <button class="btn" id="cancelValidateModalBtn" type="button">Cancelar</button>
@@ -920,15 +994,10 @@
 
   <script>
     (function () {
-      // =====================================================================
-      // PEGA AQUÍ LAS CREDENCIALES DE TU PROYECTO EN SUPABASE (Settings -> API)
-      // =====================================================================
       const SUPABASE_URL = "https://mzxpbfncpsimxlfdcbel.supabase.co";
       const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im16eHBiZm5jcHNpbXhsZmRjYmVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMjUxNTMsImV4cCI6MjExMjYwMTE1M30.zbIC_ecHv2j_4_qSjZ8Hv90sYJrsB8S3its8-T8xb4A";
-      // =====================================================================
 
-      const isConfigured = SUPABASE_URL !== "TU_SUPABASE_URL" && SUPABASE_ANON_KEY !== "TU_SUPABASE_ANON_KEY" && window.supabase;
-      const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+      const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
       function todayISO() {
         const d = new Date();
@@ -941,69 +1010,34 @@
         return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
       }
 
-      const DEMO_CATEGORIES = [
-        { id: "reuniones", name: "Reuniones", color: "#4f46e5" },
-        { id: "comunidad", name: "Comunidad", color: "#0ea5e9" },
-        { id: "medios", name: "Medios", color: "#ec4899" },
-        { id: "logistica", name: "Logística", color: "#f59e0b" },
-        { id: "alianzas", name: "Alianzas", color: "#10b981" },
-        { id: "legal", name: "Legal y Finanzas", color: "#8b5cf6" }
-      ];
+      function timeToMinutes(t) {
+        if (!t || t.indexOf(":") === -1) return null;
+        const parts = t.split(":");
+        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      }
 
-      const DEMO_EVENTS = [
-        {
-          id: "demo_1",
-          title: "Reunión de comité estratégico semanal",
-          location: "Sede Central",
-          responsible: "Coordinador General",
-          notes: "Definir agenda territorial de la semana.",
-          event_date: todayISO(),
-          event_time: "09:00",
-          priority: "alta",
-          category_id: "reuniones",
-          done: false,
-          validated_by: "",
-          validation_note: ""
-        },
-        {
-          id: "demo_2",
-          title: "Encuentro con líderes comunitarios",
-          location: "Salón Comunal Zona Centro",
-          responsible: "Candidato y Equipo Territorial",
-          notes: "Recoger propuestas locales y validar asistencia.",
-          event_date: todayISO(),
-          event_time: "16:30",
-          priority: "alta",
-          category_id: "comunidad",
-          done: true,
-          validated_by: "Validador Territorial",
-          validation_note: "Asistieron 32 líderes. Acta registrada."
-        },
-        {
-          id: "demo_3",
-          title: "Entrevista en emisora local",
-          location: "Radio Ciudad 98.5 FM",
-          responsible: "Jefe de Prensa",
-          notes: "Presentar propuestas de movilidad.",
-          event_date: addDaysISO(1),
-          event_time: "08:30",
-          priority: "media",
-          category_id: "medios",
-          done: false,
-          validated_by: "",
-          validation_note: ""
-        }
-      ];
+      function minutesToTime(mins) {
+        const wrapped = ((mins % 1440) + 1440) % 1440;
+        const h = String(Math.floor(wrapped / 60)).padStart(2, "0");
+        const m = String(wrapped % 60).padStart(2, "0");
+        return h + ":" + m;
+      }
 
-      const DEMO_PROFILES = [
-        { id: "u1", full_name: "Administrador Principal", email: "admin@campana.com", role: "admin" },
-        { id: "u2", full_name: "Validador Territorial", email: "territorio@campana.com", role: "validador" },
-        { id: "u3", full_name: "Validador Prensa", email: "prensa@campana.com", role: "validador" }
-      ];
+      function formatCurrency(val) {
+        const n = Number(val || 0);
+        return "$ " + n.toLocaleString("es-CO", { maximumFractionDigits: 0 });
+      }
+
+      function buildMapHref(raw, fallbackLocation) {
+        const v = String(raw || "").trim();
+        if (v.startsWith("http://") || v.startsWith("https://")) return v;
+        const q = v || String(fallbackLocation || "").trim();
+        if (!q) return "";
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      }
 
       const now = new Date();
       const state = {
-        demoMode: false,
         authMode: "login",
         user: null,
         profile: null,
@@ -1018,7 +1052,8 @@
         calYear: now.getFullYear(),
         calMonth: now.getMonth(),
         selectedCalDate: todayISO(),
-        darkMode: false
+        darkMode: false,
+        timers: {} // { [eventId]: { running: bool, remainingSec: number } }
       };
 
       try {
@@ -1037,19 +1072,18 @@
         authSubmitBtn: document.getElementById("authSubmitBtn"),
         authForm: document.getElementById("authForm"),
         authError: document.getElementById("authError"),
-        demoBox: document.getElementById("demoBox"),
-        demoAdminBtn: document.getElementById("demoAdminBtn"),
-        demoValidatorBtn: document.getElementById("demoValidatorBtn"),
         userSubtitle: document.getElementById("userSubtitle"),
         roleBadge: document.getElementById("roleBadge"),
         refreshBtn: document.getElementById("refreshBtn"),
         teamBtn: document.getElementById("teamBtn"),
-        exportBtn: document.getElementById("exportBtn"),
+        excelBtn: document.getElementById("excelBtn"),
+        pdfBtn: document.getElementById("pdfBtn"),
         themeBtn: document.getElementById("themeBtn"),
         logoutBtn: document.getElementById("logoutBtn"),
         statPending: document.getElementById("statPending"),
         statToday: document.getElementById("statToday"),
-        statHigh: document.getElementById("statHigh"),
+        statAttendees: document.getElementById("statAttendees"),
+        statBudget: document.getElementById("statBudget"),
         statProgress: document.getElementById("statProgress"),
         progressBar: document.getElementById("progressBar"),
         viewNav: document.getElementById("viewNav"),
@@ -1058,11 +1092,17 @@
         quickAddForm: document.getElementById("quickAddForm"),
         quickTitle: document.getElementById("quickTitle"),
         quickLocation: document.getElementById("quickLocation"),
-        quickResponsible: document.getElementById("quickResponsible"),
+        quickMapUrl: document.getElementById("quickMapUrl"),
         quickDate: document.getElementById("quickDate"),
         quickTime: document.getElementById("quickTime"),
+        quickDuration: document.getElementById("quickDuration"),
         quickPriority: document.getElementById("quickPriority"),
         quickCategory: document.getElementById("quickCategory"),
+        quickResponsible: document.getElementById("quickResponsible"),
+        quickContact: document.getElementById("quickContact"),
+        quickAttendees: document.getElementById("quickAttendees"),
+        quickBudget: document.getElementById("quickBudget"),
+        quickConflictBanner: document.getElementById("quickConflictBanner"),
         searchInput: document.getElementById("searchInput"),
         priorityFilter: document.getElementById("priorityFilter"),
         sortSelect: document.getElementById("sortSelect"),
@@ -1076,10 +1116,15 @@
         editTaskForm: document.getElementById("editTaskForm"),
         editId: document.getElementById("editId"),
         editTitle: document.getElementById("editTitle"),
-        editLocation: document.getElementById("editLocation"),
-        editResponsible: document.getElementById("editResponsible"),
         editDate: document.getElementById("editDate"),
         editTime: document.getElementById("editTime"),
+        editDuration: document.getElementById("editDuration"),
+        editBudget: document.getElementById("editBudget"),
+        editLocation: document.getElementById("editLocation"),
+        editMapUrl: document.getElementById("editMapUrl"),
+        editResponsible: document.getElementById("editResponsible"),
+        editContact: document.getElementById("editContact"),
+        editExpectedAttendees: document.getElementById("editExpectedAttendees"),
         editPriority: document.getElementById("editPriority"),
         editCategory: document.getElementById("editCategory"),
         editNotes: document.getElementById("editNotes"),
@@ -1090,6 +1135,7 @@
         valEventId: document.getElementById("valEventId"),
         valEventTitle: document.getElementById("valEventTitle"),
         valStatus: document.getElementById("valStatus"),
+        valAttendees: document.getElementById("valAttendees"),
         valNote: document.getElementById("valNote"),
         closeValidateModalBtn: document.getElementById("closeValidateModalBtn"),
         cancelValidateModalBtn: document.getElementById("cancelValidateModalBtn"),
@@ -1105,10 +1151,6 @@
         toast: document.getElementById("toast"),
         toastMsg: document.getElementById("toastMsg")
       };
-
-      if (isConfigured) {
-        els.demoBox.style.display = "none";
-      }
 
       let toastTimer = null;
       function showToast(msg) {
@@ -1156,19 +1198,51 @@
         return 3;
       }
 
+      function findTimeConflict(dateStr, startStr, durationMins, ignoreId) {
+        const start = timeToMinutes(startStr);
+        if (!dateStr || start === null) return null;
+        const end = start + (Number(durationMins) || 60);
+        for (let i = 0; i < state.events.length; i++) {
+          const ev = state.events[i];
+          if (ignoreId && String(ev.id) === String(ignoreId)) continue;
+          if (ev.event_date !== dateStr || ev.done) continue;
+          const evStart = timeToMinutes(ev.event_time);
+          if (evStart === null) continue;
+          const evEnd = evStart + (Number(ev.duration_minutes) || 60);
+          if (start < evEnd && end > evStart) {
+            return ev;
+          }
+        }
+        return null;
+      }
+
+      function checkQuickConflict() {
+        const conflict = findTimeConflict(els.quickDate.value, els.quickTime.value, els.quickDuration.value, null);
+        if (conflict) {
+          const cStart = conflict.event_time;
+          const cEnd = minutesToTime(timeToMinutes(cStart) + (Number(conflict.duration_minutes) || 60));
+          els.quickConflictBanner.textContent = "⚠️ Cruce de horario con \"" + conflict.title + "\" (" + cStart + " – " + cEnd + "). Ajusta la hora o duración.";
+          els.quickConflictBanner.classList.add("show");
+        } else {
+          els.quickConflictBanner.classList.remove("show");
+        }
+      }
+
       function getFilteredEvents() {
         const today = todayISO();
+        const weekEnd = addDaysISO(6);
         const q = state.search.trim().toLowerCase();
 
         const list = state.events.filter(function (t) {
           if (state.view === "hoy" && t.event_date !== today) return false;
+          if (state.view === "semana" && (!t.event_date || t.event_date < today || t.event_date > weekEnd)) return false;
           if (state.view === "proximas" && (!t.event_date || t.event_date < today || t.done)) return false;
           if (state.view === "completadas" && !t.done) return false;
           if (state.view === "calendario" && t.event_date !== state.selectedCalDate) return false;
           if (state.categoryFilter !== "todas" && t.category_id !== state.categoryFilter) return false;
           if (state.priorityFilter !== "todas" && t.priority !== state.priorityFilter) return false;
           if (q) {
-            const hay = (t.title + " " + (t.notes || "") + " " + (t.location || "") + " " + (t.responsible || "")).toLowerCase();
+            const hay = (t.title + " " + (t.notes || "") + " " + (t.location || "") + " " + (t.responsible || "") + " " + (t.contact_info || "")).toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -1196,9 +1270,7 @@
         const admin = isAdmin();
         els.roleBadge.textContent = admin ? "Rol: Administrador" : "Rol: Validador";
         els.roleBadge.classList.toggle("validador", !admin);
-        els.userSubtitle.textContent = (state.demoMode ? "Modo Demo · " : "Conectado · ") +
-          (state.profile.full_name || state.profile.email || "");
-
+        els.userSubtitle.textContent = "Conectado · " + (state.profile.full_name || state.profile.email || "");
         els.quickAddForm.style.display = admin ? "flex" : "none";
         els.openCatModalBtn.style.display = admin ? "inline-flex" : "none";
         els.teamBtn.style.display = admin ? "inline-flex" : "none";
@@ -1208,9 +1280,17 @@
         const total = state.events.length;
         const doneCount = state.events.filter(function (t) { return t.done; }).length;
         const today = todayISO();
+        const totalAtt = state.events.reduce(function (acc, t) {
+          return acc + Number(t.actual_attendees || t.expected_attendees || 0);
+        }, 0);
+        const totalBudget = state.events.reduce(function (acc, t) {
+          return acc + Number(t.budget || 0);
+        }, 0);
+
         els.statPending.textContent = total - doneCount;
         els.statToday.textContent = state.events.filter(function (t) { return !t.done && t.event_date === today; }).length;
-        els.statHigh.textContent = state.events.filter(function (t) { return !t.done && t.priority === "alta"; }).length;
+        els.statAttendees.textContent = totalAtt.toLocaleString("es-CO");
+        els.statBudget.textContent = formatCurrency(totalBudget);
         const pct = total ? Math.round((doneCount / total) * 100) : 0;
         els.statProgress.textContent = pct + "%";
         els.progressBar.style.width = pct + "%";
@@ -1218,9 +1298,11 @@
 
       function renderSidebar() {
         const today = todayISO();
+        const weekEnd = addDaysISO(6);
         const views = [
           { id: "todas", label: "Toda la agenda", count: state.events.filter(function (t) { return !t.done; }).length },
           { id: "hoy", label: "Hoy", count: state.events.filter(function (t) { return !t.done && t.event_date === today; }).length },
+          { id: "semana", label: "Esta semana (7 días)", count: state.events.filter(function (t) { return t.event_date && t.event_date >= today && t.event_date <= weekEnd; }).length },
           { id: "proximas", label: "Próximas", count: state.events.filter(function (t) { return !t.done && t.event_date && t.event_date >= today; }).length },
           { id: "calendario", label: "Calendario", count: state.events.filter(function (t) { return Boolean(t.event_date); }).length },
           { id: "completadas", label: "Validadas", count: state.events.filter(function (t) { return t.done; }).length }
@@ -1300,6 +1382,47 @@
         els.calGrid.innerHTML = html;
       }
 
+      function formatTimerDisplay(sec) {
+        const abs = Math.max(0, sec);
+        const m = String(Math.floor(abs / 60)).padStart(2, "0");
+        const s = String(abs % 60).padStart(2, "0");
+        return m + ":" + s;
+      }
+
+      function renderTimerBadge(ev) {
+        const tm = state.timers[ev.id];
+        if (!tm) return "";
+        if (tm.remainingSec <= 0) {
+          return '<span class="timer-pill expired" data-timer-id="' + escapeHtml(ev.id) + '">⏰ Tiempo cumplido (00:00)</span>';
+        }
+        const cls = tm.remainingSec <= 300 ? "timer-pill warning" : "timer-pill";
+        return '<span class="' + cls + '" data-timer-id="' + escapeHtml(ev.id) + '">⏱ Restante: ' + formatTimerDisplay(tm.remainingSec) + '</span>';
+      }
+
+      function buildWhatsAppUrl(t) {
+        const cat = getCategory(t.category_id);
+        const dur = Number(t.duration_minutes) || 60;
+        const startM = timeToMinutes(t.event_time);
+        const timeRange = startM !== null ? (t.event_time + " – " + minutesToTime(startM + dur) + " (" + dur + " min)") : (dur + " min");
+        const mapLink = buildMapHref(t.map_url, t.location);
+
+        const lines = [
+          "📅 *AGENDA DE CAMPAÑA*",
+          "*" + t.title + "*",
+          "• *Frente:* " + cat.name + " (Prioridad " + t.priority + ")",
+          "• *Fecha:* " + (t.event_date ? t.event_date.split("-").reverse().join("/") : "Por definir"),
+          "• *Horario:* " + timeRange,
+          t.location ? "• *Lugar:* " + t.location : "",
+          mapLink ? "• *Ubicación Mapa:* " + mapLink : "",
+          t.responsible ? "• *Responsable:* " + t.responsible : "",
+          t.contact_info ? "• *Contacto:* " + t.contact_info : "",
+          Number(t.expected_attendees) > 0 ? "• *Asistencia esperada:* " + t.expected_attendees + " personas" : "",
+          t.notes ? "• *Notas:* " + t.notes : ""
+        ].filter(Boolean);
+
+        return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+      }
+
       function renderEvents() {
         const items = getFilteredEvents();
         const admin = isAdmin();
@@ -1312,6 +1435,14 @@
           const cat = getCategory(t.category_id);
           const dateBadge = formatDateBadge(t.event_date);
           const prioLabel = t.priority === "alta" ? "Alta" : (t.priority === "media" ? "Media" : "Baja");
+          const dur = Number(t.duration_minutes) || 60;
+          const startM = timeToMinutes(t.event_time);
+          const timeText = startM !== null
+            ? (t.event_time + "–" + minutesToTime(startM + dur) + " (" + dur + "m)")
+            : (dur + "m");
+          const mapHref = buildMapHref(t.map_url, t.location);
+          const tm = state.timers[t.id];
+          const timerBtnLabel = tm && tm.running ? "Pausar reloj" : (tm ? "Reanudar reloj" : "Controlar tiempo");
 
           const adminBtns = admin
             ? '<button type="button" class="icon-btn" data-action="edit" title="Editar" aria-label="Editar">✎</button>' +
@@ -1323,18 +1454,27 @@
             (t.done ? '✓' : '') +
             '</button>' +
             '<div class="task-body">' +
-              '<div class="task-title">' + escapeHtml(t.title) + '</div>' +
+              '<div class="task-header-line">' +
+                '<div class="task-title">' + escapeHtml(t.title) + '</div>' +
+                renderTimerBadge(t) +
+              '</div>' +
               (t.notes ? '<div class="task-notes">' + escapeHtml(t.notes) + '</div>' : '') +
-              (t.done ? '<div class="validation-box">✓ Validada' + (t.validated_by ? ' por ' + escapeHtml(t.validated_by) : '') + (t.validation_note ? ' · ' + escapeHtml(t.validation_note) : '') + '</div>' : '') +
+              (t.done ? '<div class="validation-box">✓ Validada' + (t.validated_by ? ' por ' + escapeHtml(t.validated_by) : '') + (Number(t.actual_attendees) > 0 ? ' · Asistencia real: ' + t.actual_attendees : '') + (t.validation_note ? ' · ' + escapeHtml(t.validation_note) : '') + '</div>' : '') +
               '<div class="task-meta">' +
                 '<span class="badge badge-' + escapeHtml(t.priority) + '">Prioridad ' + prioLabel + '</span>' +
                 '<span class="badge"><span class="cat-dot" style="background:' + escapeHtml(cat.color) + ';"></span>' + escapeHtml(cat.name) + '</span>' +
-                '<span class="badge ' + dateBadge.cls + '">' + escapeHtml(dateBadge.text) + (t.event_time ? ' · ' + escapeHtml(t.event_time) : '') + '</span>' +
+                '<span class="badge ' + dateBadge.cls + '">🕒 ' + escapeHtml(dateBadge.text) + ' · ' + escapeHtml(timeText) + '</span>' +
                 (t.location ? '<span class="badge">📍 ' + escapeHtml(t.location) + '</span>' : '') +
+                (mapHref ? '<a class="badge" href="' + escapeHtml(mapHref) + '" target="_blank" rel="noopener">🗺 Ver mapa</a>' : '') +
                 (t.responsible ? '<span class="badge">👤 ' + escapeHtml(t.responsible) + '</span>' : '') +
+                (t.contact_info ? '<span class="badge">📞 ' + escapeHtml(t.contact_info) + '</span>' : '') +
+                (Number(t.expected_attendees) > 0 ? '<span class="badge">👥 Esp: ' + t.expected_attendees + '</span>' : '') +
+                (Number(t.budget) > 0 ? '<span class="badge">💵 ' + escapeHtml(formatCurrency(t.budget)) + '</span>' : '') +
               '</div>' +
             '</div>' +
             '<div class="task-actions">' +
+              '<button type="button" class="btn btn-sm btn-warn" data-action="timer">' + timerBtnLabel + '</button>' +
+              '<a class="btn btn-sm btn-wa" href="' + escapeHtml(buildWhatsAppUrl(t)) + '" target="_blank" rel="noopener">WhatsApp</a>' +
               '<button type="button" class="btn btn-sm btn-ok" data-action="validate">' + (t.done ? 'Editar validación' : 'Validar') + '</button>' +
               adminBtns +
             '</div>' +
@@ -1359,7 +1499,7 @@
       }
 
       async function loadCloudData() {
-        if (state.demoMode || !sb) return;
+        if (!sb) return;
         const catRes = await sb.from("categories").select("*").order("name");
         if (!catRes.error && catRes.data) state.categories = catRes.data;
 
@@ -1390,7 +1530,35 @@
         await loadCloudData();
       }
 
-      // Auth Tabs
+      // Tick de relojes en vivo cada segundo
+      setInterval(function () {
+        let changed = false;
+        Object.keys(state.timers).forEach(function (id) {
+          const tm = state.timers[id];
+          if (tm && tm.running && tm.remainingSec > 0) {
+            tm.remainingSec -= 1;
+            if (tm.remainingSec === 0) {
+              tm.running = false;
+              showToast("⏰ ¡Tiempo cumplido para la reunión!");
+            }
+            const pill = document.querySelector('[data-timer-id="' + id + '"]');
+            if (pill) {
+              if (tm.remainingSec <= 0) {
+                pill.className = "timer-pill expired";
+                pill.textContent = "⏰ Tiempo cumplido (00:00)";
+              } else {
+                pill.className = tm.remainingSec <= 300 ? "timer-pill warning" : "timer-pill";
+                pill.textContent = "⏱ Restante: " + formatTimerDisplay(tm.remainingSec);
+              }
+            } else {
+              changed = true;
+            }
+          }
+        });
+        if (changed) renderEvents();
+      }, 1000);
+
+      // Auth
       els.tabLogin.addEventListener("click", function () {
         state.authMode = "login";
         els.tabLogin.classList.add("active");
@@ -1411,10 +1579,7 @@
 
       els.authForm.addEventListener("submit", async function (e) {
         e.preventDefault();
-        if (!isConfigured) {
-          showAuthError("Pega primero tu SUPABASE_URL y SUPABASE_ANON_KEY en index.html, o usa los botones de Modo Demo abajo.");
-          return;
-        }
+        if (!sb) { showAuthError("Error cargando librería de Supabase."); return; }
         showAuthError("");
         const email = els.authEmail.value.trim();
         const password = els.authPassword.value;
@@ -1422,10 +1587,7 @@
 
         if (state.authMode === "login") {
           const { data, error } = await sb.auth.signInWithPassword({ email: email, password: password });
-          if (error) {
-            showAuthError(error.message);
-            return;
-          }
+          if (error) { showAuthError(error.message); return; }
           await initSession(data.session);
         } else {
           const { data, error } = await sb.auth.signUp({
@@ -1433,84 +1595,68 @@
             password: password,
             options: { data: { full_name: fullName } }
           });
-          if (error) {
-            showAuthError(error.message);
-            return;
-          }
+          if (error) { showAuthError(error.message); return; }
           if (data.session) {
             await initSession(data.session);
           } else {
-            showAuthError("Cuenta creada. Revisa tu correo para confirmarla (o desactiva confirmación de email en Supabase) e inicia sesión.");
+            showAuthError("Cuenta creada. Revisa tu correo para confirmarla e inicia sesión.");
           }
         }
       });
 
-      // Demo Mode
-      function startDemo(role) {
-        state.demoMode = true;
-        state.profile = role === "admin"
-          ? { id: "u1", full_name: "Administrador Principal", email: "admin@campana.com", role: "admin" }
-          : { id: "u2", full_name: "Validador Territorial", email: "territorio@campana.com", role: "validador" };
-        state.categories = DEMO_CATEGORIES.slice();
-        state.events = JSON.parse(JSON.stringify(DEMO_EVENTS));
-        state.profiles = JSON.parse(JSON.stringify(DEMO_PROFILES));
-        renderAll();
-      }
-
-      els.demoAdminBtn.addEventListener("click", function () { startDemo("admin"); });
-      els.demoValidatorBtn.addEventListener("click", function () { startDemo("validador"); });
-
       els.logoutBtn.addEventListener("click", async function () {
-        if (sb && !state.demoMode) await sb.auth.signOut();
-        state.demoMode = false;
+        if (sb) await sb.auth.signOut();
         state.user = null;
         state.profile = null;
         renderAll();
       });
 
       els.refreshBtn.addEventListener("click", async function () {
-        if (state.demoMode) {
-          showToast("Datos actualizados (Modo Demo)");
-          return;
-        }
         await loadCloudData();
-        showToast("Agenda sincronizada con la nube");
+        showToast("Agenda sincronizada");
       });
 
       // Quick Add (Admin)
       els.quickDate.value = todayISO();
+      els.quickDate.addEventListener("change", checkQuickConflict);
+      els.quickTime.addEventListener("change", checkQuickConflict);
+      els.quickDuration.addEventListener("change", checkQuickConflict);
+
       els.quickAddForm.addEventListener("submit", async function (e) {
         e.preventDefault();
         if (!isAdmin()) return;
         const payload = {
           title: els.quickTitle.value.trim(),
           location: els.quickLocation.value.trim(),
+          map_url: els.quickMapUrl.value.trim(),
           responsible: els.quickResponsible.value.trim(),
+          contact_info: els.quickContact.value.trim(),
+          expected_attendees: Number(els.quickAttendees.value || 0),
+          budget: Number(els.quickBudget.value || 0),
+          duration_minutes: Number(els.quickDuration.value || 60),
           notes: "",
           event_date: els.quickDate.value || null,
           event_time: els.quickTime.value || "",
           priority: els.quickPriority.value,
           category_id: els.quickCategory.value,
-          done: false
+          done: false,
+          created_by: state.user.id
         };
         if (!payload.title) return;
 
-        if (state.demoMode) {
-          payload.id = "demo_" + Date.now();
-          payload.validated_by = "";
-          payload.validation_note = "";
-          state.events.unshift(payload);
-          renderAll();
-        } else {
-          payload.created_by = state.user.id;
-          const { error } = await sb.from("events").insert(payload);
-          if (error) { showToast("Error: " + error.message); return; }
-          await loadCloudData();
-        }
+        const { error } = await sb.from("events").insert(payload);
+        if (error) { showToast("Error: " + error.message); return; }
+
         els.quickTitle.value = "";
         els.quickLocation.value = "";
+        els.quickMapUrl.value = "";
         els.quickResponsible.value = "";
+        els.quickContact.value = "";
+        els.quickAttendees.value = "";
+        els.quickBudget.value = "";
         els.quickTime.value = "";
+        els.quickConflictBanner.classList.remove("show");
+        await loadCloudData();
         showToast("Reunión agendada");
       });
 
@@ -1555,32 +1701,41 @@
         const ev = state.events.find(function (x) { return String(x.id) === String(id); });
         if (!ev) return;
 
-        if (action === "validate") {
+        if (action === "timer") {
+          const durSec = (Number(ev.duration_minutes) || 60) * 60;
+          if (!state.timers[ev.id]) {
+            state.timers[ev.id] = { running: true, remainingSec: durSec };
+          } else {
+            state.timers[ev.id].running = !state.timers[ev.id].running;
+          }
+          renderEvents();
+        } else if (action === "validate") {
           els.valEventId.value = ev.id;
           els.valEventTitle.textContent = ev.title;
-          els.valStatus.value = ev.done ? "true" : "true";
+          els.valStatus.value = "true";
+          els.valAttendees.value = ev.actual_attendees || ev.expected_attendees || 0;
           els.valNote.value = ev.validation_note || "";
           els.validateModal.classList.add("open");
         } else if (action === "edit" && isAdmin()) {
           els.editId.value = ev.id;
           els.editTitle.value = ev.title;
-          els.editLocation.value = ev.location || "";
-          els.editResponsible.value = ev.responsible || "";
           els.editDate.value = ev.event_date || "";
           els.editTime.value = ev.event_time || "";
+          els.editDuration.value = String(ev.duration_minutes || 60);
+          els.editBudget.value = ev.budget || 0;
+          els.editLocation.value = ev.location || "";
+          els.editMapUrl.value = ev.map_url || "";
+          els.editResponsible.value = ev.responsible || "";
+          els.editContact.value = ev.contact_info || "";
+          els.editExpectedAttendees.value = ev.expected_attendees || 0;
           els.editPriority.value = ev.priority;
           els.editCategory.value = ev.category_id;
           els.editNotes.value = ev.notes || "";
           els.taskModal.classList.add("open");
         } else if (action === "delete" && isAdmin()) {
-          if (state.demoMode) {
-            state.events = state.events.filter(function (x) { return String(x.id) !== String(id); });
-            renderAll();
-          } else {
-            const { error } = await sb.from("events").delete().eq("id", id);
-            if (error) { showToast("Error: " + error.message); return; }
-            await loadCloudData();
-          }
+          const { error } = await sb.from("events").delete().eq("id", id);
+          if (error) { showToast("Error: " + error.message); return; }
+          await loadCloudData();
           showToast("Reunión eliminada");
         }
       });
@@ -1595,28 +1750,20 @@
         const id = els.valEventId.value;
         const done = els.valStatus.value === "true";
         const note = els.valNote.value.trim();
+        const actualAtt = Number(els.valAttendees.value || 0);
         const who = state.profile.full_name || state.profile.email;
 
-        if (state.demoMode) {
-          const ev = state.events.find(function (x) { return String(x.id) === String(id); });
-          if (ev) {
-            ev.done = done;
-            ev.validated_by = done ? who : "";
-            ev.validation_note = note;
-          }
-          closeValModal();
-          renderAll();
-        } else {
-          const { error } = await sb.from("events").update({
-            done: done,
-            validated_by: done ? who : "",
-            validated_at: done ? new Date().toISOString() : null,
-            validation_note: note
-          }).eq("id", id);
-          if (error) { showToast("Error: " + error.message); return; }
-          closeValModal();
-          await loadCloudData();
-        }
+        const { error } = await sb.from("events").update({
+          done: done,
+          actual_attendees: actualAtt,
+          validated_by: done ? who : "",
+          validated_at: done ? new Date().toISOString() : null,
+          validation_note: note
+        }).eq("id", id);
+
+        if (error) { showToast("Error: " + error.message); return; }
+        closeValModal();
+        await loadCloudData();
         showToast("Validación guardada");
       });
 
@@ -1631,25 +1778,23 @@
         const id = els.editId.value;
         const patch = {
           title: els.editTitle.value.trim(),
-          location: els.editLocation.value.trim(),
-          responsible: els.editResponsible.value.trim(),
           event_date: els.editDate.value || null,
           event_time: els.editTime.value || "",
+          duration_minutes: Number(els.editDuration.value || 60),
+          budget: Number(els.editBudget.value || 0),
+          location: els.editLocation.value.trim(),
+          map_url: els.editMapUrl.value.trim(),
+          responsible: els.editResponsible.value.trim(),
+          contact_info: els.editContact.value.trim(),
+          expected_attendees: Number(els.editExpectedAttendees.value || 0),
           priority: els.editPriority.value,
           category_id: els.editCategory.value,
           notes: els.editNotes.value.trim()
         };
-        if (state.demoMode) {
-          const ev = state.events.find(function (x) { return String(x.id) === String(id); });
-          if (ev) Object.assign(ev, patch);
-          closeTaskModal();
-          renderAll();
-        } else {
-          const { error } = await sb.from("events").update(patch).eq("id", id);
-          if (error) { showToast("Error: " + error.message); return; }
-          closeTaskModal();
-          await loadCloudData();
-        }
+        const { error } = await sb.from("events").update(patch).eq("id", id);
+        if (error) { showToast("Error: " + error.message); return; }
+        closeTaskModal();
+        await loadCloudData();
         showToast("Cambios guardados");
       });
 
@@ -1668,18 +1813,10 @@
         const name = els.catNameInput.value.trim();
         if (!name) return;
         const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString(36);
-        const cat = { id: id, name: name, color: els.catColorInput.value };
-
-        if (state.demoMode) {
-          state.categories.push(cat);
-          closeCatModal();
-          renderAll();
-        } else {
-          const { error } = await sb.from("categories").insert(cat);
-          if (error) { showToast("Error: " + error.message); return; }
-          closeCatModal();
-          await loadCloudData();
-        }
+        const { error } = await sb.from("categories").insert({ id: id, name: name, color: els.catColorInput.value });
+        if (error) { showToast("Error: " + error.message); return; }
+        closeCatModal();
+        await loadCloudData();
         showToast("Categoría creada");
       });
 
@@ -1706,19 +1843,13 @@
         const sel = e.target.closest("[data-role-user]");
         if (!sel || !isAdmin()) return;
         const uid = sel.getAttribute("data-role-user");
-        const newRole = sel.value;
-        if (state.demoMode) {
-          const u = state.profiles.find(function (p) { return p.id === uid; });
-          if (u) u.role = newRole;
-        } else {
-          const { error } = await sb.from("profiles").update({ role: newRole }).eq("id", uid);
-          if (error) { showToast("Error: " + error.message); return; }
-          await loadCloudData();
-        }
+        const { error } = await sb.from("profiles").update({ role: sel.value }).eq("id", uid);
+        if (error) { showToast("Error: " + error.message); return; }
+        await loadCloudData();
         showToast("Rol actualizado");
       });
 
-      // Calendar & Theme & Export
+      // Calendar & Theme
       els.prevMonthBtn.addEventListener("click", function () {
         state.calMonth -= 1;
         if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }
@@ -1746,20 +1877,56 @@
         renderAll();
       });
 
-      els.exportBtn.addEventListener("click", function () {
-        const blob = new Blob([JSON.stringify({ categories: state.categories, events: state.events }, null, 2)], { type: "application/json" });
+      // Exportar a Excel (.csv UTF-8 BOM)
+      els.excelBtn.addEventListener("click", function () {
+        const items = getFilteredEvents();
+        const headers = ["Fecha", "Hora Inicio", "Hora Fin", "Duración (min)", "Título", "Frente", "Prioridad", "Lugar", "Mapa", "Responsable", "Contacto", "Asist. Esperados", "Asist. Reales", "Presupuesto", "Estado", "Validado por", "Acuerdos / Notas"];
+        function csvCell(v) {
+          return '"' + String(v === undefined || v === null ? "" : v).replace(/"/g, '""') + '"';
+        }
+        const rows = items.map(function (t) {
+          const cat = getCategory(t.category_id);
+          const dur = Number(t.duration_minutes) || 60;
+          const startM = timeToMinutes(t.event_time);
+          const endT = startM !== null ? minutesToTime(startM + dur) : "";
+          return [
+            t.event_date || "",
+            t.event_time || "",
+            endT,
+            dur,
+            t.title,
+            cat.name,
+            t.priority,
+            t.location || "",
+            buildMapHref(t.map_url, t.location),
+            t.responsible || "",
+            t.contact_info || "",
+            t.expected_attendees || 0,
+            t.actual_attendees || 0,
+            t.budget || 0,
+            t.done ? "Validada" : "Pendiente",
+            t.validated_by || "",
+            (t.validation_note || t.notes || "")
+          ].map(csvCell).join(",");
+        });
+        const csv = "\uFEFF" + headers.map(csvCell).join(",") + "\n" + rows.join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "agenda_campana_" + todayISO() + ".json";
+        a.download = "agenda_campana_" + todayISO() + ".csv";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast("Respaldo JSON descargado");
+        showToast("Archivo Excel (.csv) descargado");
       });
 
-      // Boot
+      // Imprimir / Guardar como PDF
+      els.pdfBtn.addEventListener("click", function () {
+        window.print();
+      });
+
       if (sb) {
         sb.auth.getSession().then(function (res) {
           initSession(res.data.session);
